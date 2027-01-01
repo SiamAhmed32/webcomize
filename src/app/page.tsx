@@ -19,11 +19,6 @@ import "./home.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Phones in the moving row: picture, and how far down the page the screen is scrolled. */
-const phones: [name: string, project: string, at: number][] = [
-  ["coastal", "Coastal Water Technologies", 0], ["broad", "Broad Academy", 0], ["sannai", "Sannai Technology", 0], ["akashbari", "Akashbari Holidays", 0], ["sage", "Sage Academy", 0], ["like", "Like Telecom", 0],
-  ["sinamm", "SINAMM Engineering", 0], ["super", "Super Media Bros", 0], ["broad", "Broad Academy", 62], ["lso", "LSO Bar Exam", 34], ["sannai", "Sannai Technology", 38], ["coastal", "Coastal Water Technologies", 30],
-];
 const servicePics: Record<string, string> = { websites: "cover-sinamm", shops: "cover-sannai", software: "cover-erp", mobile: "cover-broad", ai: "cover-aidesk", rescue: "cover-rescue" };
 const meetingPics = ["meet-call", "meet-map", "meet-review", "meet-demo", "meet-hand"];
 /** Portraits in the order of the roles after the founder. */
@@ -64,10 +59,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="pr" aria-label="Phone screens from live projects">
-        <div className="pr-in"><div className="pr-row">
-          {[0, 1].map((n) => <ul key={n} aria-hidden={n === 1}>{phones.map(([id, name, at], i) => <li key={i} className="hp"><Pic name={`tallp-${id}`} alt={n ? "" : `${name} on a phone`} sizes="300px" eager={n === 0 && i < 6} /><style>{`.pr-row li:nth-child(${i + 1}) img{object-position:0 ${at}%}`}</style></li>)}</ul>)}
-        </div></div>
+      <section className="showreel" aria-label="Showreel of screens from live projects and design concepts">
+        <video data-film muted loop playsInline autoPlay preload="none" poster="/img/poster-reel.webp" src="/video/reel.mp4?v=2" aria-hidden="true" />
       </section>
 
       <section className="one" aria-labelledby="one-h">

@@ -54,6 +54,7 @@ export const images: Record<string, [number, number]> = {
   "photo-team": [1400, 980],
   "poster-gem": [1080, 1080],
   "poster-hero": [1440, 1440],
+  "poster-reel": [1600, 900],
   "poster-wall": [1600, 900],
   "reel": [1600, 824],
   "site-akashbari": [1680, 836],
