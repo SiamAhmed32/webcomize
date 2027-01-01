@@ -34,6 +34,6 @@ Content never waits for an animation. Scroll effects are CSS only and sit inside
 
 ## Before going live
 
-1. Point `DATABASE_URL` at the hosted database and run `pnpm db:migrate` as a deploy step.
+1. Point `DATABASE_URL` at the hosted database. On Vercel the tables are created during each production deploy (`scripts/vercel-build.mjs`); elsewhere run `pnpm db:migrate`. If the database pools connections, set `DATABASE_URL_UNPOOLED` to its direct address for that step.
 2. Set `NEXT_PUBLIC_SITE_URL`, the `SMTP_*` and `MAIL_*` values, `ADMIN_PASSWORD_HASH` and `SESSION_SECRET`.
 3. Replace the sample photos in `public/img` with your own.

@@ -6,7 +6,7 @@ import * as schema from "./schema";
 function connect() {
   const connectionString = process.env.DATABASE_URL?.trim();
   if (!connectionString) throw new Error("DATABASE_URL is not set, so nothing can be saved. See .env.example.");
-  const pool = new Pool({ connectionString, max: 5, connectionTimeoutMillis: 8000, idleTimeoutMillis: 30_000, statement_timeout: 10_000 });
+  const pool = new Pool({ connectionString, max: 5, connectionTimeoutMillis: 8000, idleTimeoutMillis: 30_000, query_timeout: 10_000 });
   // Without a listener, a dropped idle connection would stop the whole process.
   pool.on("error", (error) => console.error("Database connection dropped.", error.message));
   return { pool, orm: drizzle(pool, { schema }) };
