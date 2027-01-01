@@ -60,7 +60,8 @@ export default function Home() {
       </section>
 
       <section className="showreel" aria-label="Showreel of screens from live projects and design concepts">
-        <video data-film muted loop playsInline autoPlay preload="none" poster="/img/poster-reel.webp" src="/video/reel.mp4?v=2" aria-hidden="true" />
+        <video data-film muted loop playsInline autoPlay preload="none" poster="/img/poster-reel.webp" src="/video/reel.mp4?v=3" aria-hidden="true" />
+        <button type="button" className="reel-go" aria-label="Watch the showreel large"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12z" /></svg></button>
       </section>
 
       <section className="one" aria-labelledby="one-h">

@@ -8,7 +8,10 @@
 .h1st h1{font-size:clamp(42px,6.7vw,112px);line-height:1;letter-spacing:-.05em;max-width:9.6em;margin-top:40px}.h1st-p{font-size:clamp(17px,1.5vw,22px);line-height:1.5;max-width:29em;color:#dbe8ff;margin:clamp(16px,1.8vw,28px) 0 clamp(20px,2.2vw,34px)}
 .h1st-foot{display:flex;flex-wrap:wrap;gap:6px 40px;width:100%;margin-top:clamp(28px,4.4vw,64px);padding:18px 0 22px;border-top:1px solid #ffffff2e;font-size:15px;color:#c5d7f2}.h1st-foot li:last-child{margin-left:auto}
 
-.showreel{background:#fff;padding:clamp(18px,3.4vw,56px) var(--g)}.showreel video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#06101f;border-radius:clamp(10px,1.2vw,18px)}
+.showreel{position:relative;background:#f4f6fa;padding:clamp(40px,8vh,90px) var(--g);cursor:pointer}.showreel video{width:min(100%,1720px,80svh*16/9);margin-inline:auto;aspect-ratio:16/9;object-fit:cover;background:#06101f}
+.reel-go{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:90px;height:90px;border-radius:50%;background:#01071ae6;color:#fff;opacity:0;pointer-events:none;translate:calc(var(--x,50vw) - 50%) calc(var(--y,40vh) - 50%);scale:.6;transition:translate .55s var(--out),scale .4s var(--out),opacity .25s}.reel-go svg{width:24px;height:24px;fill:currentColor;margin-left:4px}.showreel.on .reel-go,.reel-go:focus-visible{opacity:1;scale:1}
+.reel-box{width:min(94vw,148vh);max-width:none;max-height:none;padding:0;border:0;background:none;overflow:visible}.reel-box::backdrop{background:#01071aee}.reel-box video{width:100%;aspect-ratio:16/9;background:#01071a}.reel-box button{position:absolute;right:0;bottom:calc(100% + 8px);min-height:44px;padding:0 20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:650}
+@media(max-width:767px){.showreel{padding:0}.showreel video{width:100%;aspect-ratio:375/231}}
 @keyframes left{to{transform:translateX(-50%)}}@keyframes right{from{transform:translateX(-50%)}}@keyframes upw{to{transform:translateY(-50%)}}
 
 .one{background:radial-gradient(90% 120% at 0 30%,#0b3a9b,#071a55 42%,#01071a 88%);color:#fff;padding-block:clamp(64px,8vw,130px)}.split{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(32px,5vw,96px);align-items:center}.split>div{display:grid;gap:clamp(18px,2vw,30px);justify-items:start}.split .big{max-width:31em;color:#d5e4fb}.ph-r{width:100%;aspect-ratio:1.28;object-fit:cover;border-radius:16px}
@@ -69,6 +72,9 @@
 
 /* Extra movement where the browser can drive it by itself. Resting state is always fully visible. */
 @media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+/* The film opens from its middle half while it scrolls in, and is complete once it stands in the screen. */
+.showreel video{animation:open linear both;animation-timeline:view(block 0% 17%);animation-range:entry 0% entry 100%}@keyframes open{from{clip-path:inset(0 25% 52%)}to{clip-path:inset(0)}}
+@media(max-width:767px){.showreel video{animation-name:wipe;animation-timeline:view();animation-range:entry 10% entry 100%}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
 .sh,.pc,.mss>li,.fc-more li,.split>*,.ai-demo,.cta-box{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
 @keyframes lift{from{transform:translateY(46px)}}
 .ph-r{overflow:clip;animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}@keyframes zoom{from{scale:.94}}

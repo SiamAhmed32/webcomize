@@ -1,6 +1,9 @@
 :root{--night:#01071a;--deep:#082b78;--royal:#0755b8;--blue:#007be5;--act:#0066d1;--ink:#06142f;--soft:#4a5a78;--line:#d5e0f0;--ice:#cfe4ff;--ai:#8b6cff;--e:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1);--g:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:#8194b6 transparent}
+/* With a mouse the page scrollbar floats over the page and takes no room: a faint line, clear on hover. Drawn by enhance.ts. */
+@media(scripting:enabled) and (hover:hover) and (pointer:fine) and (forced-colors:none){html{scrollbar-width:none}}
+.bar{position:fixed;z-index:98;right:0;top:0;bottom:0;width:16px;touch-action:none}.bar[hidden]{display:none}.bar i{position:absolute;right:3px;top:0;width:3px;border-radius:9px;background:#8194b6;opacity:.42;transition:width .2s,opacity .2s,background-color .2s}.bar:hover i,.bar.drag i{width:9px;opacity:1;background:var(--blue)}
 
 body{margin:0;color-scheme:light;background:var(--night);color:var(--ink);font:500 17px/1.55 var(--font),Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
