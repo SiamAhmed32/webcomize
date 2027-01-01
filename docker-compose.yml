@@ -1,0 +1,24 @@
+# Local PostgreSQL only. The defaults below are for this machine and must not be used anywhere else.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: webcomize-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-webcomize}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-webcomize_local}
+      POSTGRES_DB: ${POSTGRES_DB:-webcomize}
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - webcomize-db:/var/lib/postgresql/data
+      # Runs once, when the volume is new. Makes the separate database for tests.
+      - ./docker/test-database.sql:/docker-entrypoint-initdb.d/test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  webcomize-db:

@@ -1,0 +1,34 @@
+/* Private inbox. Styles can stay loaded after leaving, so the public parts are only hidden while .adm is on the page. */
+body:has(.adm) :is(.top,.foot,.cur,.menu){display:none}
+.adm{min-height:100svh;background:#eef3fa;color:var(--ink);padding:clamp(20px,3vw,40px) max(4vw,16px) 60px;font-size:16px}
+.adm>*{max-width:1120px;margin-inline:auto}
+.adm h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.035em;max-width:none;margin-right:auto;overflow-wrap:anywhere}
+.adm h2{font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+.adm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
+.adm-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #9db2cf;font-weight:650;text-decoration:none;white-space:nowrap}
+.adm-button:hover{background:#e6f1ff}
+.adm-search{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.adm-search input[type=search]{flex:1 1 220px;width:auto;margin:0;min-height:46px;padding:9px 16px}
+.adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.adm-tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:#dce8f8;text-decoration:none;text-transform:capitalize}
+.adm-tabs a:hover{background:#cfe4ff}.adm-tabs [aria-current]{background:var(--ink);color:#fff}.adm-tabs [aria-current]:hover{background:var(--ink)}
+.adm-list{display:grid;gap:8px}
+.adm-list a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr);gap:8px 24px;padding:18px 20px;border-radius:18px;background:#fff;text-decoration:none}
+.adm-list a:hover{box-shadow:inset 0 0 0 1.5px var(--act)}
+.adm-who b,.adm-who span{display:block;overflow-wrap:anywhere}.adm-who span,.adm-meta{color:var(--soft);font-size:15px}
+.adm-say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.adm-meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;align-content:flex-start}
+.adm-status{padding:2px 12px;border-radius:99px;background:#dde4ee;color:var(--ink);font-weight:650;text-transform:capitalize}
+.adm-new{background:var(--act);color:#fff}.adm-replied{background:#cfe4ff}.adm-booked{background:#c8efd8}
+.adm-empty{padding:60px 20px;border-radius:18px;background:#fff;text-align:center;color:var(--soft)}
+.adm-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.adm-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.adm-card{border-radius:22px;background:#fff;padding:clamp(18px,2.4vw,30px)}.adm-card+.adm-card{margin-top:16px}
+.adm-card dl{display:grid;gap:4px}.adm-card dt{color:var(--soft);font-size:15px}.adm-card dd{margin-bottom:14px;overflow-wrap:anywhere}
+.adm-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-card form{display:grid;gap:18px}.adm-card form>label,.adm-login label{font-weight:650}.adm-card .chips span{text-transform:capitalize}
+.adm-history{display:grid;gap:14px}.adm-history li{padding-left:14px;border-left:3px solid #cfe4ff}.adm-history span{font-size:14px;color:var(--soft)}
+.adm-good{color:#0b6b3a;font-weight:650}.adm-bad{color:#b3261e;font-weight:650}.adm-good:empty,.adm-bad:empty{display:none}
+.adm>.adm-login{display:grid;gap:12px;max-width:420px;margin-top:12svh;border-radius:24px;background:#fff;padding:clamp(24px,5vw,40px)}.adm-login h1{margin-bottom:10px}.adm-login input{margin:0}
+@media(max-width:799px){.adm-two,.adm-list a{grid-template-columns:minmax(0,1fr)}.adm h1{flex-basis:100%}}
+.adm summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}.adm details form{margin-top:12px}.adm-sure{display:flex;gap:12px;align-items:flex-start}.adm-sure input{flex:none;width:22px;height:22px;margin:2px 0 0}
